@@ -447,6 +447,9 @@ else()
 target_link_libraries(${PROJECT_NAME} PUBLIC "${ADDITIONAL_LIBRARY_DEPENDENCIES}")
 endif()
 
+find_package(tinyxml2 REQUIRED)
+target_link_libraries(${PROJECT_NAME} PUBLIC tinyxml2::tinyxml2)
+
 if (GAME_STR STREQUAL "MM")
 	target_compile_definitions(${PROJECT_NAME} PRIVATE GAME_MM)
 else()
